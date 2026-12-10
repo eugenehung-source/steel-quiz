@@ -7,10 +7,20 @@ export function exportBackup(history, now) {
   });
 }
 
+function isValidItem(i) {
+  return i !== null && typeof i === 'object'
+    && typeof i.qid === 'string'
+    && Array.isArray(i.chosen)
+    && typeof i.correct === 'boolean'
+    && typeof i.answeredAt === 'string';
+}
+
 function isValidRound(r) {
   return r !== null && typeof r === 'object'
     && typeof r.id === 'string' && r.id !== ''
-    && Array.isArray(r.items);
+    && typeof r.startedAt === 'string'
+    && Array.isArray(r.plan)
+    && Array.isArray(r.items) && r.items.every(isValidItem);
 }
 
 export function mergeHistory(current, incoming) {
@@ -19,7 +29,7 @@ export function mergeHistory(current, incoming) {
     const existing = byId.get(r.id);
     if (!existing || r.items.length > existing.items.length) byId.set(r.id, r);
   }
-  return [...byId.values()].sort((a, b) => a.startedAt.localeCompare(b.startedAt));
+  return [...byId.values()].sort((a, b) => (a.startedAt < b.startedAt ? -1 : a.startedAt > b.startedAt ? 1 : 0));
 }
 
 export function needsBackupReminder({ lastBackupAt, firstAnswerAt, lastAnswerAt, now }) {

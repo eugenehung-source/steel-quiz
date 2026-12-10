@@ -25,6 +25,14 @@ describe('mergeHistory', () => {
   });
 });
 
+describe('mergeHistory 排序比較方式', () => {
+  test('用純字串順序（碼位）比較 startedAt，不受地區排序影響', () => {
+    const upper = round('r-upper', 'B');
+    const lower = round('r-lower', 'a');
+    expect(mergeHistory([lower], [upper])).toEqual([upper, lower]);
+  });
+});
+
 describe('needsBackupReminder', () => {
   const now = new Date('2026-12-10T00:00:00.000Z');
 
@@ -88,5 +96,41 @@ describe('exportBackup / parseBackup', () => {
     for (const text of bad) {
       expect(() => parseBackup(text)).toThrow('格式不正確');
     }
+  });
+
+  const wrapRound = (r) => JSON.stringify({ app: 'steel-quiz', version: 1, history: [r] });
+  const good = round('r-1', '2026-12-01T00:00:00.000Z');
+  const withItem = (o) => ({ ...good, items: [{ ...good.items[0], ...o }] });
+
+  test('round 的 startedAt 缺少或不是字串會 throw', () => {
+    expect(() => parseBackup(wrapRound({ ...good, startedAt: undefined }))).toThrow('格式不正確');
+    expect(() => parseBackup(wrapRound({ ...good, startedAt: 123 }))).toThrow('格式不正確');
+  });
+
+  test('round 的 plan 缺少或不是陣列會 throw', () => {
+    expect(() => parseBackup(wrapRound({ ...good, plan: undefined }))).toThrow('格式不正確');
+    expect(() => parseBackup(wrapRound({ ...good, plan: 'coke-01' }))).toThrow('格式不正確');
+  });
+
+  test('items 內的項目不是物件，或 qid 缺少/不是字串會 throw', () => {
+    expect(() => parseBackup(wrapRound({ ...good, items: [null] }))).toThrow('格式不正確');
+    expect(() => parseBackup(wrapRound({ ...good, items: ['x'] }))).toThrow('格式不正確');
+    expect(() => parseBackup(wrapRound(withItem({ qid: undefined })))).toThrow('格式不正確');
+    expect(() => parseBackup(wrapRound(withItem({ qid: 5 })))).toThrow('格式不正確');
+  });
+
+  test('item 的 chosen 缺少或不是陣列會 throw', () => {
+    expect(() => parseBackup(wrapRound(withItem({ chosen: undefined })))).toThrow('格式不正確');
+    expect(() => parseBackup(wrapRound(withItem({ chosen: 1 })))).toThrow('格式不正確');
+  });
+
+  test('item 的 correct 缺少或不是布林會 throw', () => {
+    expect(() => parseBackup(wrapRound(withItem({ correct: undefined })))).toThrow('格式不正確');
+    expect(() => parseBackup(wrapRound(withItem({ correct: 'true' })))).toThrow('格式不正確');
+  });
+
+  test('item 的 answeredAt 缺少或不是字串會 throw', () => {
+    expect(() => parseBackup(wrapRound(withItem({ answeredAt: undefined })))).toThrow('格式不正確');
+    expect(() => parseBackup(wrapRound(withItem({ answeredAt: 0 })))).toThrow('格式不正確');
   });
 });
