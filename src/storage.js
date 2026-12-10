@@ -10,13 +10,18 @@ export function loadHistory() {
   try {
     return { history: parseBackup(raw), corrupted: false }
   } catch {
-    localStorage.setItem(`steelquiz:v1:corrupt-${new Date().toISOString()}`, raw)
+    try { localStorage.setItem(`steelquiz:v1:corrupt-${new Date().toISOString()}`, raw) } catch {}
     return { history: [], corrupted: true }
   }
 }
 
 export function saveHistory(history) {
-  localStorage.setItem(HISTORY_KEY, exportBackup(history, new Date()))
+  try {
+    localStorage.setItem(HISTORY_KEY, exportBackup(history, new Date()))
+    return true
+  } catch {
+    return false
+  }
 }
 
 export function loadSettings() {
@@ -28,7 +33,7 @@ export function loadSettings() {
 }
 
 export function saveSettings(s) {
-  localStorage.setItem(SETTINGS_KEY, JSON.stringify({ size: s.size }))
+  try { localStorage.setItem(SETTINGS_KEY, JSON.stringify({ size: s.size })) } catch {}
 }
 
 export function getLastBackupAt() {
@@ -36,5 +41,5 @@ export function getLastBackupAt() {
 }
 
 export function setLastBackupAt(iso) {
-  localStorage.setItem(BACKUP_KEY, iso)
+  try { localStorage.setItem(BACKUP_KEY, iso) } catch {}
 }

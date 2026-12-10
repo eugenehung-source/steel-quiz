@@ -44,9 +44,18 @@ const navActions = { home: () => renderHome(), progress: () => renderProgress(),
 nav.replaceChildren(...NAV.map(([key, label]) =>
   el('button', { class: 'nav-btn', 'data-nav': key, onclick: () => { quiz = null; navActions[key]() } }, label)))
 
+let saveFailed = false
+let keepScroll = false
+
+function persist() {
+  saveFailed = !saveHistory(history)
+}
+
 function mount(...nodes) {
+  if (saveFailed) nodes.unshift(el('div', { class: 'notice', id: 'save-failed' }, '無法儲存紀錄，請先備份'))
   app.replaceChildren(...nodes)
-  window.scrollTo(0, 0)
+  if (!keepScroll) window.scrollTo(0, 0)
+  keepScroll = false
 }
 
 function setNav(active) {
@@ -128,7 +137,7 @@ function startRound() {
     mode: homeState.mode, units, plan, startedAt: now, finishedAt: null, items: [],
   }
   history = [...history, round]
-  saveHistory(history)
+  persist()
   beginQuiz(round)
 }
 
@@ -142,23 +151,25 @@ function resumeRound(round) {
 
 function abandonRound(round) {
   history = history.filter((r) => r !== round)
-  saveHistory(history)
+  persist()
   renderHome()
 }
 
 // ---------- 作答 ----------
 function beginQuiz(round) {
-  quiz = { round, queue: remainingQids(round, bankIds), total: round.plan.length, q: null, order: [], selected: new Set(), answered: false, lastCorrect: false }
+  quiz = { round, queue: remainingQids(round, bankIds), total: round.plan.length, number: 0, q: null, order: [], selected: new Set(), answered: false, lastCorrect: false }
   nextQuestion()
 }
 
 function nextQuestion() {
+  if (quiz.q && !quiz.answered) return
   const qid = quiz.queue.shift()
   if (qid === undefined) {
     finishRound(quiz.round)
     return
   }
   quiz.q = bankById.get(qid)
+  quiz.number = quiz.round.items.length + 1
   quiz.order = presentQuestion(quiz.q, Math.random).order
   quiz.selected = new Set()
   quiz.answered = false
@@ -168,7 +179,7 @@ function nextQuestion() {
 function renderQuiz() {
   setNav('home')
   const { q, order, round } = quiz
-  const idx = round.items.length + 1
+  const idx = quiz.number
   const list = el('ul', { class: 'options' })
   order.forEach((orig, pos) => {
     const cls = ['opt']
@@ -216,6 +227,7 @@ function onOption(orig) {
   if (quiz.answered) return
   if (quiz.q.multi) {
     quiz.selected.has(orig) ? quiz.selected.delete(orig) : quiz.selected.add(orig)
+    keepScroll = true
     renderQuiz()
   } else {
     quiz.selected = new Set([orig])
@@ -234,7 +246,7 @@ function submitAnswer() {
   quiz.lastCorrect = correct
   round.items.push({ qid: q.id, chosen, correct, answeredAt: new Date().toISOString() })
   if (quiz.queue.length === 0) round.finishedAt = new Date().toISOString()
-  saveHistory(history)
+  persist()
   renderQuiz()
 }
 
@@ -242,7 +254,7 @@ function submitAnswer() {
 function finishRound(round) {
   if (round.finishedAt === null) {
     round.finishedAt = new Date().toISOString()
-    saveHistory(history)
+    persist()
   }
   renderResult(round)
 }
@@ -437,7 +449,7 @@ function renderSettings(msg) {
       return
     }
     history = mergeHistory(history, incoming)
-    saveHistory(history)
+    persist()
     renderSettings({ text: `已合併 ${incoming.length} 個回合` })
   }
 
