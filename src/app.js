@@ -4,7 +4,8 @@ import { questionStates } from './mastery.js'
 import { pickRound, remainingQids } from './select.js'
 import { presentQuestion, grade } from './present.js'
 import { progressSummary, dailySuggestion, localDateString } from './progress.js'
-import { loadHistory, saveHistory, loadSettings, saveSettings } from './storage.js'
+import { loadHistory, saveHistory, loadSettings, saveSettings, getLastBackupAt, setLastBackupAt } from './storage.js'
+import { exportBackup, parseBackup, mergeHistory } from './backup.js'
 
 const EXAM_DATE = '2026-12-23'
 const LETTERS = 'ABCDEFGHIJ'
@@ -37,15 +38,26 @@ function el(tag, props = {}, ...kids) {
   return e
 }
 
+const NAV = [['home', '首頁'], ['progress', '進度'], ['browse', '瀏覽'], ['settings', '設定']]
+const nav = document.getElementById('nav')
+const navActions = { home: () => renderHome(), progress: () => renderProgress(), browse: () => renderBrowse(), settings: () => renderSettings() }
+nav.replaceChildren(...NAV.map(([key, label]) =>
+  el('button', { class: 'nav-btn', 'data-nav': key, onclick: () => { quiz = null; navActions[key]() } }, label)))
+
 function mount(...nodes) {
   app.replaceChildren(...nodes)
   window.scrollTo(0, 0)
+}
+
+function setNav(active) {
+  for (const b of nav.children) b.setAttribute('aria-current', b.dataset.nav === active ? 'page' : 'false')
 }
 
 const unfinishedRound = () => history.find((r) => r.finishedAt === null)
 
 // ---------- 首頁 ----------
 function renderHome() {
+  setNav('home')
   const states = questionStates(history, bankIds)
   const sum = progressSummary(BANK, states, UNITS)
   const sug = dailySuggestion({ bank: BANK, states, today: localDateString(new Date()), examDate: EXAM_DATE })
@@ -154,6 +166,7 @@ function nextQuestion() {
 }
 
 function renderQuiz() {
+  setNav('home')
   const { q, order, round } = quiz
   const idx = round.items.length + 1
   const list = el('ul', { class: 'options' })
@@ -235,6 +248,7 @@ function finishRound(round) {
 }
 
 function renderResult(round) {
+  setNav('home')
   const right = round.items.filter((it) => it.correct).length
   const wrongItems = round.items.filter((it) => !it.correct)
   const nodes = [
@@ -256,6 +270,192 @@ function renderResult(round) {
   }
   nodes.push(el('button', { class: 'primary', id: 'home', onclick: () => { quiz = null; renderHome() } }, '回首頁'))
   mount(...nodes)
+}
+
+// ---------- 進度 ----------
+const pad = (n) => String(n).padStart(2, '0')
+function fmtDateTime(iso) {
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime())) return String(iso)
+  return `${localDateString(d)} ${pad(d.getHours())}:${pad(d.getMinutes())}`
+}
+const modeLabel = (m) => MODES.find(([k]) => k === m)?.[1] ?? String(m)
+const optionList = (q, idxs) => idxs.map((i) => q.options[i]).join('、')
+
+function renderProgress() {
+  setNav('progress')
+  const states = questionStates(history, bankIds)
+  const sum = progressSummary(BANK, states, UNITS)
+  const nodes = [
+    el('h1', {}, '學習進度'),
+    el('div', { class: 'card' }, el('div', { class: 'stats', id: 'p-mastery' }, `熟練 ${sum.mastered} / ${sum.total}`)),
+  ]
+
+  const unitCard = el('div', { class: 'card', id: 'unit-list' }, el('h2', {}, '各單元'))
+  for (const u of sum.units) {
+    const acc = u.accuracy === null ? '—' : `${Math.round(u.accuracy * 100)}%`
+    unitCard.append(el('div', { class: 'unit-row', 'data-unit': u.slug },
+      el('span', { class: 'unit-name' }, u.name),
+      el('span', { class: 'unit-mastered' }, `熟練 ${u.mastered} / ${u.total}`),
+      el('span', { class: 'unit-acc' }, `正確率 ${acc}`)))
+  }
+  if (sum.units.length === 0) unitCard.append(el('div', { class: 'muted' }, '題庫目前沒有題目'))
+  nodes.push(unitCard)
+
+  const wrongCard = el('div', { class: 'card', id: 'wrong-list' }, el('h2', {}, `錯題清單（${sum.wrongList.length}）`))
+  if (sum.wrongList.length === 0) wrongCard.append(el('div', { class: 'muted' }, '目前沒有錯題'))
+  for (const id of sum.wrongList) {
+    const q = bankById.get(id)
+    wrongCard.append(el('details', { class: 'wrong-item' },
+      el('summary', { html: q.stem }),
+      el('div', {}, el('strong', {}, '正解：'), el('span', { html: optionList(q, q.answer) })),
+      explainBlock(q)))
+  }
+  nodes.push(wrongCard)
+
+  const disputed = BANK.filter((q) => q.disputed)
+  const dispCard = el('div', { class: 'card', id: 'disputed-list' }, el('h2', {}, `爭議題目（${disputed.length}）`))
+  if (disputed.length === 0) dispCard.append(el('div', { class: 'muted' }, '沒有爭議題目'))
+  for (const q of disputed) {
+    const marked = [...new Set(q.sources.flatMap((s) => s.marked))].sort((a, b) => a - b)
+    dispCard.append(el('details', { class: 'wrong-item' },
+      el('summary', { html: q.stem }),
+      el('div', {}, el('strong', {}, '原標答案：'), el('span', { html: optionList(q, marked) })),
+      el('div', {}, el('strong', {}, '採用答案：'), el('span', { html: optionList(q, q.answer) })),
+      el('div', {}, el('strong', {}, '理由：'), el('span', {}, q.disputeNote))))
+  }
+  nodes.push(dispCard)
+
+  const logCard = el('div', { class: 'card', id: 'round-log' }, el('h2', {}, '歷次紀錄'))
+  const rounds = [...history].sort((a, b) => b.startedAt.localeCompare(a.startedAt))
+  if (rounds.length === 0) logCard.append(el('div', { class: 'muted' }, '還沒有紀錄'))
+  for (const r of rounds) {
+    const right = r.items.filter((it) => it.correct).length
+    logCard.append(el('div', { class: 'log-row' },
+      el('span', {}, fmtDateTime(r.startedAt)),
+      el('span', {}, modeLabel(r.mode)),
+      el('span', {}, `答對 ${right} / ${r.items.length}`)))
+  }
+  nodes.push(logCard)
+  mount(...nodes)
+}
+
+// ---------- 背誦瀏覽（唯讀，不寫紀錄）----------
+function renderBrowse() {
+  setNav('browse')
+  const counts = new Map()
+  for (const q of BANK) counts.set(q.unit, (counts.get(q.unit) ?? 0) + 1)
+  const nodes = [el('h1', {}, '背誦瀏覽')]
+  const card = el('div', { class: 'card' }, el('h2', {}, '選擇單元'))
+  const units = UNITS.filter((u) => counts.has(u.slug))
+  if (units.length === 0) card.append(el('div', { class: 'muted' }, '題庫目前沒有題目'))
+  card.append(el('div', { class: 'units' }, ...units.map((u) =>
+    el('button', { class: 'chip', 'data-unit': u.slug, onclick: () => renderBrowseUnit(u.slug) }, `${u.name}（${counts.get(u.slug)}）`))))
+  nodes.push(card)
+  mount(...nodes)
+}
+
+function renderBrowseUnit(slug) {
+  setNav('browse')
+  const nodes = [
+    el('button', { id: 'browse-back', onclick: renderBrowse }, '‹ 回單元列表'),
+    el('h1', {}, unitName(slug)),
+  ]
+  BANK.filter((q) => q.unit === slug).forEach((q, i) => {
+    const list = el('ul', { class: 'options' })
+    q.options.forEach((opt, idx) => {
+      list.append(el('li', {}, el('div', { class: `opt${q.answer.includes(idx) ? ' correct' : ''}` },
+        el('span', { class: 'letter' }, LETTERS[idx]), el('span', { html: opt }))))
+    })
+    nodes.push(el('div', { class: 'card browse-q', 'data-qid': q.id },
+      el('div', { class: 'stem' },
+        el('span', { class: 'muted' }, `${i + 1}. `),
+        q.disputed ? el('span', { class: 'badge' }, '爭議') : null,
+        q.multi ? el('span', { class: 'badge' }, '複選') : null,
+        el('span', { html: q.stem })),
+      list,
+      explainBlock(q)))
+  })
+  mount(...nodes)
+}
+
+// ---------- 設定 ----------
+function renderSettings(msg) {
+  setNav('settings')
+  const last = getLastBackupAt()
+  const code = el('textarea', { id: 'backup-code', rows: '4', readonly: 'readonly', hidden: 'hidden', 'aria-label': '備份碼' })
+  const backupMsg = el('div', { class: 'muted', id: 'backup-msg' })
+  const lastLabel = el('div', { class: 'muted', id: 'last-backup' }, last ? `上次備份：${fmtDateTime(last)}` : '尚未備份過')
+  const markBackedUp = (now) => {
+    setLastBackupAt(now.toISOString())
+    lastLabel.textContent = `上次備份：${fmtDateTime(now.toISOString())}`
+  }
+
+  const makeBackup = () => {
+    const now = new Date()
+    return { now, text: exportBackup(history, now) }
+  }
+  const copy = async () => {
+    const { now, text } = makeBackup()
+    code.value = text
+    try {
+      await navigator.clipboard.writeText(text)
+      markBackedUp(now)
+      backupMsg.textContent = '已複製備份碼'
+      code.hidden = true
+    } catch {
+      code.hidden = false
+      code.select()
+      backupMsg.textContent = '無法寫入剪貼簿，請手動全選複製下方備份碼，或改用下載備份檔'
+    }
+  }
+  const download = () => {
+    const { now, text } = makeBackup()
+    const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }))
+    const a = el('a', { href: url, download: `steel-quiz-backup-${localDateString(now)}.json` })
+    document.body.append(a)
+    a.click()
+    a.remove()
+    setTimeout(() => URL.revokeObjectURL(url), 1000)
+    markBackedUp(now)
+    backupMsg.textContent = '已下載備份檔'
+  }
+
+  const input = el('textarea', { id: 'restore-input', rows: '5', placeholder: '貼上備份碼', 'aria-label': '還原備份碼' })
+  const restoreMsg = el('div', { id: 'restore-msg', class: msg?.bad ? 'notice' : 'muted' }, msg?.text ?? '')
+  const fileInput = el('input', { type: 'file', id: 'restore-file', accept: '.json,application/json', onchange: async () => {
+    const f = fileInput.files[0]
+    if (f) input.value = await f.text()
+  } })
+  const restore = () => {
+    let incoming
+    try {
+      incoming = parseBackup(input.value)
+    } catch (e) {
+      restoreMsg.className = 'notice'
+      restoreMsg.textContent = e.message
+      return
+    }
+    history = mergeHistory(history, incoming)
+    saveHistory(history)
+    renderSettings({ text: `已合併 ${incoming.length} 個回合` })
+  }
+
+  mount(
+    el('h1', {}, '設定'),
+    el('div', { class: 'card' },
+      el('h2', {}, '備份進度'),
+      lastLabel,
+      el('div', { class: 'row' },
+        el('button', { id: 'copy-backup', onclick: copy }, '複製備份碼'),
+        el('button', { id: 'download-backup', onclick: download }, '下載備份檔')),
+      backupMsg, code),
+    el('div', { class: 'card' },
+      el('h2', {}, '還原'),
+      input,
+      el('div', { class: 'row' }, fileInput, el('button', { class: 'primary', id: 'restore', onclick: restore }, '還原')),
+      restoreMsg),
+  )
 }
 
 renderHome()
