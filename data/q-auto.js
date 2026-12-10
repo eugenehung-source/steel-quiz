@@ -10,7 +10,7 @@ export default [
     ],
     disputed: false, disputeNote: '',
     explanation: '依課程內容，熱軋端切機（crop shear）預警殘留系統是從設備狀態監控出發的系統，功能包括：評估設備商端切刀的品質、評估換刀前後的改善程度，以及從設備維護角度提升軋延品質。三項都是它的功能，所以選以上皆是。',
-    explanationKind: '課程數據',
+    explanationKind: '原理',
   },
   {
     id: 'auto-02', unit: 'auto',
@@ -62,6 +62,6 @@ export default [
     ],
     disputed: false, disputeNote: '',
     explanation: '依課程內容，熱軋鋼帶尾端型態識別系統以影像辨識鋼帶尾端的型態，功能是協助探討鋼帶夾痕、碎裂的成因，發展指標建立即時監控機制，以及減輕人員監視螢幕的負擔。偵測鋼帶孔洞、降低訴賠率屬於鋼帶表面／孔洞檢測系統的工作，不是尾端型態識別系統的功能。',
-    explanationKind: '課程數據',
+    explanationKind: '原理',
   },
 ]

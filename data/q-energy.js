@@ -93,7 +93,7 @@ export default [
     answer: [3], multi: false,
     sources: [{ year: 104, ref: '十五.2', marked: [3] }],
     disputed: false, disputeNote: '',
-    explanation: '一貫化鋼廠燃燒煤、焦炭與副產氣體，會排放 NOx、SOx 等空氣污染物，以及大量 CO<sub>2</sub>（課程中將其列為需管制的排放物）。笑氣（N<sub>2</sub>O）主要來自農業施肥與部分化工製程，並不是一貫化鋼廠的典型汙染物。',
+    explanation: '一貫化鋼廠燃燒煤、焦炭與副產氣體，會排放 NOx、SOx 等空氣污染物，以及大量 CO<sub>2</sub>（CO<sub>2</sub> 屬需管制的溫室氣體排放）。笑氣（N<sub>2</sub>O）主要來自農業施肥與部分化工製程，並不是一貫化鋼廠的典型汙染物。',
     explanationKind: '原理',
   },
   {
@@ -103,7 +103,7 @@ export default [
     answer: [3], multi: false,
     sources: [{ year: 104, ref: '十五.3', marked: [3] }],
     disputed: false, disputeNote: '',
-    explanation: '廢熱回收（如轉爐氣、燒結冷卻機、加熱爐廢熱）、區域能源資源整合（鋼廠與鄰近工廠互供蒸汽、副產氣體與資源）以及低碳能源應用（如天然氣、再生能源取代煤）都能降低能耗與 CO<sub>2</sub> 排放，三者皆具節能減碳潛力，所以選以上皆是。',
+    explanation: '廢熱回收（如轉爐氣、燒結冷卻機、加熱爐廢熱）、區域能源資源整合（鋼廠與鄰近工廠互供蒸汽、副產氣體與資源）以及低碳能源應用（如天然氣、再生能源取代煤）都能降低能耗與 CO<sub>2</sub> 排放。三者皆具節能減碳潛力，所以選以上皆是。',
     explanationKind: '原理',
   },
 ]
