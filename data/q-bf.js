@@ -54,7 +54,7 @@ export default [
       { year: 100, ref: '三.4', marked: [3] },
     ],
     disputed: false, disputeNote: '',
-    explanation: '燒結礦、球結礦（pellet）與塊礦都是含鐵原料，是鐵的來源；焦炭才是高爐的燃料，燃燒提供熱量，並生成還原鐵礦用的 CO。',
+    explanation: '燒結礦、球結礦（pellet）與塊礦都是含鐵原料，是鐵的來源；焦炭才是高爐的燃料，燃燒提供熱量，並生成還原鐵礦用的 CO。高爐也可由風口噴吹粉煤作為輔助燃料，但在本題選項中只有焦炭是燃料。',
     explanationKind: '原理',
   },
   {

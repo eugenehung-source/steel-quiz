@@ -91,7 +91,7 @@ export default [
       { year: 104, ref: '三.5', marked: [0] },
     ],
     disputed: false, disputeNote: '',
-    explanation: 'RDI（Reduction Degradation Index）衡量燒結礦在高爐上部低溫區被還原時（赤鐵礦還原成磁鐵礦造成晶格膨脹）碎裂成粉的程度；RDI 愈高代表粉化愈嚴重，會阻塞料柱、降低透氣性，所以應該愈低愈好。鍵結相中以鐵酸鈣（Calcium-Ferrite）還原性最佳、強度高、成分變異小，都是正確的品質要求。',
+    explanation: 'RDI（Reduction Degradation Index）衡量燒結礦在高爐上部低溫區被還原時（赤鐵礦還原成磁鐵礦造成晶格膨脹）碎裂成粉的程度；RDI 愈高代表粉化愈嚴重，會阻塞料柱、降低透氣性，所以應該愈低愈好。鍵結相中以鐵酸鈣（Calcium-Ferrite）還原性最佳；燒結礦強度越高越好、化學成分變異要小，這些敘述都正確。',
     explanationKind: '原理',
   },
   {
