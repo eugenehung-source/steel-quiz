@@ -1,0 +1,61 @@
+const allYears = (n) => [
+  { year: 99, ref: `七.${n}` },
+  { year: 100, ref: `七.${n}` },
+  { year: 101, ref: `七.${n}` },
+  { year: 103, ref: `八.${n}` },
+  { year: 104, ref: `八.${n}` },
+]
+const marked = (n, m) => allYears(n).map((s) => ({ ...s, marked: m }))
+
+export default [
+  {
+    id: 'rollmet-01', unit: 'rollmet',
+    stem: '下列那一項非中鋼出廠時之產品？',
+    options: ['鋼板', '條鋼線材', '冷軋鋼片', '液壓成形管件'],
+    answer: [3], multi: false,
+    sources: marked(1, [3]),
+    disputed: false, disputeNote: '',
+    explanation: '中鋼出廠的是鋼材本身，例如鋼板、條鋼線材、熱軋與冷軋鋼片（捲）、鍍鋅鋼片、電磁鋼片等。液壓成形管件（hydroformed parts）是下游加工廠把鋼管再以液壓成形製成的零件（如汽車結構件），不是中鋼直接出廠的產品。',
+    explanationKind: '課程數據',
+  },
+  {
+    id: 'rollmet-02', unit: 'rollmet',
+    stem: '下列那一項敘述為對？',
+    options: ['熱軋冶金技術可分為加熱階段與軋延階段', '加熱階段包括合金固溶與晶粒成長', '軋延階段包括再結晶與析出反應', '以上皆是'],
+    answer: [3], multi: false,
+    sources: marked(2, [3]),
+    disputed: false, disputeNote: '',
+    explanation: '熱軋冶金可分為加熱階段與軋延階段。加熱（再加熱爐）時，微合金元素的碳氮化物回溶到沃斯田鐵中（合金固溶），同時沃斯田鐵晶粒會成長；軋延時則發生沃斯田鐵的再結晶，以及應變誘發的碳氮化物（如 Nb(C,N)）析出。三項敘述都正確，所以選「以上皆是」。',
+    explanationKind: '原理',
+  },
+  {
+    id: 'rollmet-03', unit: 'rollmet',
+    stem: '假設下列鋼料加熱至 1040℃時，NbC 均未完全固溶，即使不知 NbC 正確溶解度積公式，請判斷那一鋼料有最多固溶 Nb？',
+    options: ['0.15%C-0.006%N-0.04%Nb', '0.15%C-0.006%N-0.08%Nb', '0.07%C-0.006%N-0.04%Nb', '以上鋼料皆同'],
+    answer: [2], multi: false,
+    sources: marked(3, [2]),
+    disputed: false, disputeNote: '',
+    explanation: 'NbC 未完全固溶時，固溶量受溶解度積 [Nb][C] = K(T) 控制，同一溫度下 K 為定值，所以固溶碳愈低，可固溶的 Nb 就愈多；0.07%C 的鋼料碳最低，固溶 Nb 最多。兩個 0.15%C 的鋼料都已過飽和，多加的 Nb 只會以未溶 NbC 存在，固溶 Nb 不會因總 Nb 加倍而增加。',
+    explanationKind: '原理',
+  },
+  {
+    id: 'rollmet-04', unit: 'rollmet',
+    stem: '請問下列那一種集合組織對冷軋鋼片之深衝成型性最有利？',
+    options: ['{111}&lt;112&gt;', '{110}&lt;001&gt;', '{100}&lt;001&gt;', '{112}&lt;110&gt;'],
+    answer: [0], multi: false,
+    sources: marked(4, [0]),
+    disputed: false, disputeNote: '',
+    explanation: '深衝性以平均塑性應變比 r 值衡量，r 值高代表深衝時板厚不易變薄。{111} 面平行板面的集合組織（γ-fiber，如 {111}&lt;112&gt;、{111}&lt;110&gt;）能大幅提高 r 值，所以深衝用冷軋鋼片會控制退火集合組織以發展 {111}。{100}&lt;001&gt;（立方集合組織）r 值低、不利深衝；{110}&lt;001&gt; 是 Goss 方位，為方向性電磁鋼片所追求。',
+    explanationKind: '原理',
+  },
+  {
+    id: 'rollmet-05', unit: 'rollmet',
+    stem: '下列那一項是退火再結晶階段之冶金反應？',
+    options: ['回復', '再結晶', '晶粒成長', '以上皆是'],
+    answer: [3], multi: false,
+    sources: marked(5, [3]),
+    disputed: false, disputeNote: '',
+    explanation: '冷軋鋼片退火時依序發生回復（差排重排、消除部分內應力）、再結晶（無應變的新晶粒成核並長大，取代變形組織）與晶粒成長（晶界移動使晶粒變大）。三者都是退火再結晶階段的冶金反應，所以選「以上皆是」。',
+    explanationKind: '原理',
+  },
+]
