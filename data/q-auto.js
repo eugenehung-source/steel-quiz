@@ -1,0 +1,67 @@
+export default [
+  {
+    id: 'auto-01', unit: 'auto',
+    stem: '下列何者是熱軋端切機預警殘留系統的功能？',
+    options: ['評估設備商的端切刀品質', '評估換刀前後的改善程度', '從設備維護角度提升軋延品質', '以上皆是'],
+    answer: [3], multi: false,
+    sources: [
+      { year: 103, ref: '十六.1', marked: [3] },
+      { year: 104, ref: '十六.1', marked: [3] },
+    ],
+    disputed: false, disputeNote: '',
+    explanation: '依課程內容，熱軋端切機（crop shear）預警殘留系統是從設備狀態監控出發的系統，功能包括：評估設備商端切刀的品質、評估換刀前後的改善程度，以及從設備維護角度提升軋延品質。三項都是它的功能，所以選以上皆是。',
+    explanationKind: '原理',
+  },
+  {
+    id: 'auto-02', unit: 'auto',
+    stem: '以飛行時間為基礎的三維雷射測距技術在鋼廠的應用不包含哪項？',
+    options: ['高爐爐壁殘厚量測', '鋼板表面瑕疵檢測', '料流軌跡量測', '料堆體積評估'],
+    answer: [1], multi: false,
+    sources: [
+      { year: 103, ref: '十六.2', marked: [1] },
+      { year: 104, ref: '十六.2', marked: [1] },
+    ],
+    disputed: false, disputeNote: '',
+    explanation: '飛行時間（ToF, time of flight）雷射測距是量測雷射往返時間來得到距離，掃描後可建立大尺度物體的三維點雲，適合高爐爐壁殘厚量測、料流軌跡量測與料堆體積評估。鋼板表面瑕疵（細小的刮痕、凹坑、斑點）需要高解析度的影像檢測系統（相機加光源），不是 ToF 三維測距的應用。',
+    explanationKind: '原理',
+  },
+  {
+    id: 'auto-03', unit: 'auto',
+    stem: '雲端平台虛擬機器技術導入的優點不包含哪項？',
+    options: ['系統建置時程縮短', '資源運用率提高', '電力供給增加', '維護成本降低'],
+    answer: [2], multi: false,
+    sources: [
+      { year: 103, ref: '十六.3', marked: [2] },
+      { year: 104, ref: '十六.3', marked: [2] },
+    ],
+    disputed: false, disputeNote: '',
+    explanation: '虛擬機器（VM）讓多個系統共用同一批實體伺服器，新系統只要配置虛擬機即可上線（建置時程縮短），硬體資源被充分利用（資源運用率提高），伺服器數量減少也使維護成本降低。虛擬化最多只能因伺服器變少而節省用電，並不會讓電力供給增加，所以這項不是優點。',
+    explanationKind: '原理',
+  },
+  {
+    id: 'auto-04', unit: 'auto',
+    stem: '高爐噴漿機台上升最佳位置係將欲噴補的爐壁點群與下列哪種幾何模型擬合得知的？',
+    options: ['圓錐', '立方體', '圓柱', '三角錐'],
+    answer: [0], multi: false,
+    sources: [
+      { year: 103, ref: '十六.4', marked: [0] },
+      { year: 104, ref: '十六.4', marked: [0] },
+    ],
+    disputed: false, disputeNote: '',
+    explanation: '高爐爐身（shaft）是上窄下寬的圓錐台形狀，課程介紹的做法是以三維掃描取得欲噴補爐壁的點群，再與圓錐模型擬合，求出爐壁軸心與傾角，據此決定噴漿機台上升的最佳位置。圓柱忽略了爐身的錐度，立方體與三角錐則與高爐形狀不符。',
+    explanationKind: '原理',
+  },
+  {
+    id: 'auto-05', unit: 'auto',
+    stem: '下列何者並非熱軋鋼帶尾端型態識別系統的功能？',
+    options: ['協助探討鋼帶夾痕碎裂成因', '發展指標建立即時監控機制', '減輕人員監視螢幕的負擔', '偵測鋼帶孔洞降低訴賠率'],
+    answer: [3], multi: false,
+    sources: [
+      { year: 103, ref: '十六.5', marked: [3] },
+      { year: 104, ref: '十六.5', marked: [3] },
+    ],
+    disputed: false, disputeNote: '',
+    explanation: '依課程內容，熱軋鋼帶尾端型態識別系統以影像辨識鋼帶尾端的型態，功能是協助探討鋼帶夾痕、碎裂的成因，發展指標建立即時監控機制，以及減輕人員監視螢幕的負擔。偵測鋼帶孔洞、降低訴賠率屬於鋼帶表面／孔洞檢測系統的工作，不是尾端型態識別系統的功能。',
+    explanationKind: '原理',
+  },
+]
