@@ -1,0 +1,40 @@
+import { exportBackup, parseBackup } from './backup.js'
+
+const HISTORY_KEY = 'steelquiz:v1:history'
+const SETTINGS_KEY = 'steelquiz:v1:settings'
+const BACKUP_KEY = 'steelquiz:v1:lastBackupAt'
+
+export function loadHistory() {
+  const raw = localStorage.getItem(HISTORY_KEY)
+  if (raw === null) return { history: [], corrupted: false }
+  try {
+    return { history: parseBackup(raw), corrupted: false }
+  } catch {
+    localStorage.setItem(`steelquiz:v1:corrupt-${new Date().toISOString()}`, raw)
+    return { history: [], corrupted: true }
+  }
+}
+
+export function saveHistory(history) {
+  localStorage.setItem(HISTORY_KEY, exportBackup(history, new Date()))
+}
+
+export function loadSettings() {
+  try {
+    const s = JSON.parse(localStorage.getItem(SETTINGS_KEY))
+    if (s && (s.size === 10 || s.size === 20 || s.size === 'all')) return { size: s.size }
+  } catch {}
+  return { size: 10 }
+}
+
+export function saveSettings(s) {
+  localStorage.setItem(SETTINGS_KEY, JSON.stringify({ size: s.size }))
+}
+
+export function getLastBackupAt() {
+  return localStorage.getItem(BACKUP_KEY)
+}
+
+export function setLastBackupAt(iso) {
+  localStorage.setItem(BACKUP_KEY, iso)
+}
