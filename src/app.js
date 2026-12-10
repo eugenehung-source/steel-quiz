@@ -72,7 +72,7 @@ function onboardingCard(onDismiss) {
       el('li', {}, '點 Safari 的分享鈕'),
       el('li', {}, '選「加入主畫面」'),
       el('li', {}, '之後從主畫面圖示開啟')),
-    el('div', { class: 'muted' }, 'Safari 與主畫面的紀錄是分開的，建議一開始就從主畫面使用。'),
+    el('div', { class: 'muted' }, 'Safari 約 7 天沒開啟這個網站，就可能自動清除作答紀錄；加入主畫面後的 App 不受此限制，但它的紀錄和 Safari 是分開的，所以請一開始就從主畫面開啟使用。'),
     onDismiss ? el('button', { class: 'primary', id: 'onboarding-dismiss', onclick: onDismiss }, '我知道了') : null)
 }
 
@@ -510,5 +510,5 @@ function renderSettings(msg) {
   )
 }
 
-navigator.storage?.persist?.().catch(() => {})
+try { navigator.storage?.persist?.()?.catch(() => {}) } catch {}
 renderHome()
