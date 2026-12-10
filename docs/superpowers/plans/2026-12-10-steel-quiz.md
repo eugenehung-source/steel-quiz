@@ -14,7 +14,7 @@
 
 - 執行時零相依、無建置；`index.html` 直接以 `<script type="module" src="src/app.js">` 載入。
 - 專案根目錄 `C:\Users\eugene\steel-quiz`；repo `eugenehung-source/steel-quiz`（public），Pages 從 `main` 根目錄發佈。**建立 GitHub repo、push、開 Pages 前必須先徵得使用者同意。**
-- git 身分只設 repo-local：`git config user.name eugene`、`git config user.email eugene.h931009@gmail.com`（無全域身分）。
+- git 身分只設 repo-local：`git config user.name eugene`、`git config user.email <本機已設定>`（無全域身分）。
 - Node 在 `C:\Program Files\nodejs`、gh 在 `C:\Program Files\GitHub CLI\gh.exe`；Bash 工具的 PATH 沒有它們，用 PowerShell 跑 `npx vitest run`。
 - 熟練＝最近連續 **3** 次答對（`MASTERY_STREAK = 3`）。
 - 期末考日 `EXAM_DATE = '2026-12-23'`；備份提醒門檻 3 天。
