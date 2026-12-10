@@ -35,7 +35,7 @@ export default [
     answer: [2], multi: false,
     sources: marked(3, [2]),
     disputed: false, disputeNote: '',
-    explanation: 'NbC 未完全固溶時，固溶量受溶解度積 [Nb][C] = K(T) 控制，同一溫度下 K 為定值，所以固溶碳愈低，可固溶的 Nb 就愈多；0.07%C 的鋼料碳最低，固溶 Nb 最多。兩個 0.15%C 的鋼料都已過飽和，多加的 Nb 只會以未溶 NbC 存在，固溶 Nb 不會因總 Nb 加倍而增加。',
+    explanation: 'NbC 未完全固溶時，固溶量受溶解度積 [Nb][C] = K(T) 控制，同一溫度下 K 為定值，所以固溶碳愈低，可固溶的 Nb 就愈多；0.07%C 的鋼料碳最低，固溶 Nb 最多。兩個 0.15%C 的鋼料都已過飽和，多加的 Nb 只會以未溶 NbC 存在，固溶 Nb 幾乎不會因總 Nb 加倍而增加。',
     explanationKind: '原理',
   },
   {
