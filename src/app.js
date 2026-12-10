@@ -7,6 +7,7 @@ import { progressSummary, dailySuggestion, localDateString } from './progress.js
 import { loadHistory, saveHistory, loadSettings, saveSettings, getLastBackupAt, setLastBackupAt, isOnboarded, setOnboarded } from './storage.js'
 import { exportBackup, parseBackup, mergeHistory, needsBackupReminder } from './backup.js'
 
+const OPTION_GUARD_MS = 350
 const EXAM_DATE = '2026-12-23'
 const LETTERS = 'ABCDEFGHIJ'
 const MODES = [['random', '隨機練習'], ['wrong', '只刷錯題'], ['unit', '指定單元']]
@@ -47,7 +48,16 @@ nav.replaceChildren(...NAV.map(([key, label]) =>
 let saveFailed = false
 let keepScroll = false
 
-function persist() {
+// 寫入前先把目前儲存的紀錄併進記憶體，避免另一個分頁的新回合被舊分頁覆蓋
+function syncFromStorage() {
+  const stored = loadHistory()
+  if (stored.corrupted) return
+  history = mergeHistory(history, stored.history)
+  if (quiz) quiz.round = history.find((r) => r.id === quiz.round.id) ?? quiz.round
+}
+
+function persist(skipSync = false) {
+  if (!skipSync) syncFromStorage()
   saveFailed = !saveHistory(history)
 }
 
@@ -182,8 +192,14 @@ function resumeRound(round) {
 }
 
 function abandonRound(round) {
-  history = history.filter((r) => r !== round)
-  persist()
+  // 放棄 = 結束這回合，已作答的題目一律保留；只有完全沒作答的回合才移除
+  syncFromStorage()
+  const cur = history.find((r) => r.id === round.id)
+  if (cur) {
+    if (cur.items.length === 0) history = history.filter((r) => r !== cur)
+    else cur.finishedAt ??= new Date().toISOString()
+  }
+  persist(true)
   renderHome()
 }
 
@@ -205,6 +221,7 @@ function nextQuestion() {
   quiz.order = presentQuestion(quiz.q, Math.random).order
   quiz.selected = new Set()
   quiz.answered = false
+  quiz.shownAt = performance.now()
   renderQuiz()
 }
 
@@ -250,13 +267,14 @@ function renderQuiz() {
 
 function explainBlock(q) {
   return el('div', { class: 'explain' },
+    q.disputed && q.disputeNote ? el('div', { class: 'muted' }, q.disputeNote) : null,
     el('span', { class: 'tag' }, `【${q.explanationKind}】`),
-    el('span', { html: q.explanation }),
-    q.disputed && q.disputeNote ? el('div', { class: 'muted' }, q.disputeNote) : null)
+    el('span', { html: q.explanation }))
 }
 
 function onOption(orig) {
   if (quiz.answered) return
+  if (performance.now() - quiz.shownAt < OPTION_GUARD_MS) return // 防止雙擊「下一題」誤答下一題
   if (quiz.q.multi) {
     quiz.selected.has(orig) ? quiz.selected.delete(orig) : quiz.selected.add(orig)
     keepScroll = true
@@ -461,8 +479,11 @@ function renderSettings(msg) {
     a.click()
     a.remove()
     setTimeout(() => URL.revokeObjectURL(url), 1000)
-    markBackedUp(now)
-    backupMsg.textContent = '已下載備份檔'
+    backupMsg.textContent = '已觸發下載。已存到「檔案」了嗎？'
+    backupMsg.append(el('button', { id: 'download-saved', onclick: () => {
+      markBackedUp(now)
+      backupMsg.textContent = '已記錄備份'
+    } }, '已存好'))
   }
 
   const input = el('textarea', { id: 'restore-input', rows: '5', placeholder: '貼上備份碼', 'aria-label': '還原備份碼' })

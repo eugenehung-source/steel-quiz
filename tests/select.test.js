@@ -1,4 +1,4 @@
-﻿import { describe, test, expect } from 'vitest'
+import { describe, test, expect } from 'vitest'
 import { pickRound, remainingQids } from '../src/select.js'
 import { makeQ, seededRng } from './fixtures.js'
 

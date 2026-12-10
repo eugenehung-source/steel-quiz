@@ -25,6 +25,22 @@ describe('mergeHistory', () => {
   });
 });
 
+describe('mergeHistory 已結束的回合', () => {
+  test('作答數相同時，已結束（有 finishedAt）的版本勝過未結束的', () => {
+    const open = round('r-a', '2026-12-01T00:00:00.000Z', 2);
+    const done = { ...open, finishedAt: '2026-12-01T01:00:00.000Z' };
+    expect(mergeHistory([open], [done])).toEqual([done]);
+    expect(mergeHistory([done], [open])).toEqual([done]);
+  });
+});
+
+describe('parseBackup 進行中的回合', () => {
+  test('items 為空、finishedAt 為 null 的回合可以解析', () => {
+    const open = round('r-open', '2026-12-01T00:00:00.000Z', 0);
+    expect(parseBackup(exportBackup([open], new Date()))).toEqual([open]);
+  });
+});
+
 describe('mergeHistory 排序比較方式', () => {
   test('用純字串順序（碼位）比較 startedAt，不受地區排序影響', () => {
     const upper = round('r-upper', 'B');

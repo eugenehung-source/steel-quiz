@@ -1,4 +1,4 @@
-﻿import { shuffle } from './rng.js'
+import { shuffle } from './rng.js'
 
 export function pickRound({ bank, states, mode, units, size, rng }) {
   const pool = mode === 'wrong'

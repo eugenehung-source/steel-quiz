@@ -6,7 +6,8 @@ const BACKUP_KEY = 'steelquiz:v1:lastBackupAt'
 const ONBOARDED_KEY = 'steelquiz:v1:onboarded'
 
 export function loadHistory() {
-  const raw = localStorage.getItem(HISTORY_KEY)
+  let raw
+  try { raw = localStorage.getItem(HISTORY_KEY) } catch { return { history: [], corrupted: false } }
   if (raw === null) return { history: [], corrupted: false }
   try {
     return { history: parseBackup(raw), corrupted: false }
@@ -30,7 +31,7 @@ export function loadSettings() {
     const s = JSON.parse(localStorage.getItem(SETTINGS_KEY))
     if (s && (s.size === 10 || s.size === 20 || s.size === 'all')) return { size: s.size }
   } catch {}
-  return { size: 10 }
+  return { size: 20 }
 }
 
 export function saveSettings(s) {
@@ -46,7 +47,7 @@ export function setOnboarded() {
 }
 
 export function getLastBackupAt() {
-  return localStorage.getItem(BACKUP_KEY)
+  try { return localStorage.getItem(BACKUP_KEY) } catch { return null }
 }
 
 export function setLastBackupAt(iso) {

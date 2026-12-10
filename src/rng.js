@@ -1,4 +1,4 @@
-﻿// Fisher–Yates，回傳新陣列
+// Fisher–Yates，回傳新陣列
 export function shuffle(arr, rng) {
   const a = [...arr]
   for (let i = a.length - 1; i > 0; i--) {

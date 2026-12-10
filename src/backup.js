@@ -27,7 +27,8 @@ export function mergeHistory(current, incoming) {
   const byId = new Map();
   for (const r of [...current, ...incoming]) {
     const existing = byId.get(r.id);
-    if (!existing || r.items.length > existing.items.length) byId.set(r.id, r);
+    if (!existing || r.items.length > existing.items.length
+      || (r.items.length === existing.items.length && existing.finishedAt == null && r.finishedAt != null)) byId.set(r.id, r);
   }
   return [...byId.values()].sort((a, b) => (a.startedAt < b.startedAt ? -1 : a.startedAt > b.startedAt ? 1 : 0));
 }
