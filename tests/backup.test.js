@@ -1,0 +1,92 @@
+import { describe, test, expect } from 'vitest';
+import { exportBackup, parseBackup, mergeHistory, needsBackupReminder } from '../src/backup.js';
+
+const round = (id, startedAt, nItems = 1) => ({
+  id, mode: 'random', units: [], plan: ['coke-01'],
+  startedAt, finishedAt: null,
+  items: Array.from({ length: nItems }, () => ({
+    qid: 'coke-01', chosen: [1], correct: true, answeredAt: startedAt,
+  })),
+});
+
+describe('mergeHistory', () => {
+  test('合併不重複同一回合，同 id 保留作答較多的版本', () => {
+    const a1 = round('r-a', '2026-12-01T00:00:00.000Z', 1);
+    const a3 = round('r-a', '2026-12-01T00:00:00.000Z', 3);
+    expect(mergeHistory([a1], [a3])).toEqual([a3]);
+    expect(mergeHistory([a3], [a1])).toEqual([a3]);
+  });
+
+  test('合併保留兩邊各自獨有的回合，並依 startedAt 排序', () => {
+    const early = round('r-early', '2026-12-01T00:00:00.000Z');
+    const mid = round('r-mid', '2026-12-05T00:00:00.000Z');
+    const late = round('r-late', '2026-12-09T00:00:00.000Z');
+    expect(mergeHistory([late, early], [mid])).toEqual([early, mid, late]);
+  });
+});
+
+describe('needsBackupReminder', () => {
+  const now = new Date('2026-12-10T00:00:00.000Z');
+
+  test('從未作答不提醒', () => {
+    expect(needsBackupReminder({
+      lastBackupAt: null, firstAnswerAt: null, lastAnswerAt: null, now,
+    })).toBe(false);
+  });
+
+  test('上次備份 3 天內不提醒；超過 3 天且之後有新作答才提醒', () => {
+    const base = {
+      firstAnswerAt: '2026-11-01T00:00:00.000Z',
+      lastAnswerAt: '2026-12-09T00:00:00.000Z',
+    };
+    expect(needsBackupReminder({ ...base, lastBackupAt: '2026-12-08T00:00:00.000Z', now })).toBe(false);
+    expect(needsBackupReminder({ ...base, lastBackupAt: '2026-12-07T00:00:00.000Z', now })).toBe(false); // 恰 3 天
+    expect(needsBackupReminder({ ...base, lastBackupAt: '2026-12-06T23:59:59.000Z', now })).toBe(true);
+  });
+
+  test('從未備份時，第一次作答超過 3 天就提醒', () => {
+    const base = { lastBackupAt: null, lastAnswerAt: '2026-12-09T00:00:00.000Z', now };
+    expect(needsBackupReminder({ ...base, firstAnswerAt: '2026-12-08T00:00:00.000Z' })).toBe(false);
+    expect(needsBackupReminder({ ...base, firstAnswerAt: '2026-12-06T00:00:00.000Z' })).toBe(true);
+  });
+
+  test('超過 3 天但備份後沒有新作答不提醒', () => {
+    expect(needsBackupReminder({
+      lastBackupAt: '2026-12-01T00:00:00.000Z',
+      firstAnswerAt: '2026-11-01T00:00:00.000Z',
+      lastAnswerAt: '2026-11-30T00:00:00.000Z',
+      now,
+    })).toBe(false);
+  });
+});
+
+describe('exportBackup / parseBackup', () => {
+  test('匯出再解析得到相同紀錄', () => {
+    const history = [round('r-1', '2026-12-01T00:00:00.000Z', 2)];
+    const text = exportBackup(history, new Date('2026-12-10T00:00:00.000Z'));
+    expect(parseBackup(text)).toEqual(history);
+    expect(JSON.parse(text)).toMatchObject({
+      app: 'steel-quiz', version: 1, exportedAt: '2026-12-10T00:00:00.000Z',
+    });
+  });
+
+  test('壞 JSON、缺 history、app 不符、round 缺 id 或 items 不是陣列都 throw 「格式不正確」', () => {
+    const wrap = (o) => JSON.stringify({ app: 'steel-quiz', version: 1, history: [], ...o });
+    const good = round('r-1', '2026-12-01T00:00:00.000Z');
+    const bad = [
+      'not json{',
+      'null',
+      JSON.stringify({ app: 'steel-quiz', version: 1 }),
+      wrap({ history: 'x' }),
+      wrap({ app: 'other' }),
+      wrap({ history: [null] }),
+      wrap({ history: [{ ...good, id: undefined }] }),
+      wrap({ history: [{ ...good, id: '' }] }),
+      wrap({ history: [{ ...good, items: 'nope' }] }),
+      wrap({ history: [{ ...good, items: undefined }] }),
+    ];
+    for (const text of bad) {
+      expect(() => parseBackup(text)).toThrow('格式不正確');
+    }
+  });
+});
