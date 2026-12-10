@@ -3,6 +3,7 @@ import { exportBackup, parseBackup } from './backup.js'
 const HISTORY_KEY = 'steelquiz:v1:history'
 const SETTINGS_KEY = 'steelquiz:v1:settings'
 const BACKUP_KEY = 'steelquiz:v1:lastBackupAt'
+const ONBOARDED_KEY = 'steelquiz:v1:onboarded'
 
 export function loadHistory() {
   const raw = localStorage.getItem(HISTORY_KEY)
@@ -34,6 +35,14 @@ export function loadSettings() {
 
 export function saveSettings(s) {
   try { localStorage.setItem(SETTINGS_KEY, JSON.stringify({ size: s.size })) } catch {}
+}
+
+export function isOnboarded() {
+  try { return localStorage.getItem(ONBOARDED_KEY) === '1' } catch { return false }
+}
+
+export function setOnboarded() {
+  try { localStorage.setItem(ONBOARDED_KEY, '1') } catch {}
 }
 
 export function getLastBackupAt() {

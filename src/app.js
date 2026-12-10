@@ -4,8 +4,8 @@ import { questionStates } from './mastery.js'
 import { pickRound, remainingQids } from './select.js'
 import { presentQuestion, grade } from './present.js'
 import { progressSummary, dailySuggestion, localDateString } from './progress.js'
-import { loadHistory, saveHistory, loadSettings, saveSettings, getLastBackupAt, setLastBackupAt } from './storage.js'
-import { exportBackup, parseBackup, mergeHistory } from './backup.js'
+import { loadHistory, saveHistory, loadSettings, saveSettings, getLastBackupAt, setLastBackupAt, isOnboarded, setOnboarded } from './storage.js'
+import { exportBackup, parseBackup, mergeHistory, needsBackupReminder } from './backup.js'
 
 const EXAM_DATE = '2026-12-23'
 const LETTERS = 'ABCDEFGHIJ'
@@ -64,6 +64,29 @@ function setNav(active) {
 
 const unfinishedRound = () => history.find((r) => r.finishedAt === null)
 
+// ---------- 加入主畫面引導 / 備份提醒 ----------
+function onboardingCard(onDismiss) {
+  return el('div', { class: 'card onboarding', id: 'onboarding' },
+    el('h2', {}, '建議加入主畫面使用'),
+    el('ol', {},
+      el('li', {}, '點 Safari 的分享鈕'),
+      el('li', {}, '選「加入主畫面」'),
+      el('li', {}, '之後從主畫面圖示開啟')),
+    el('div', { class: 'muted' }, 'Safari 與主畫面的紀錄是分開的，建議一開始就從主畫面使用。'),
+    onDismiss ? el('button', { class: 'primary', id: 'onboarding-dismiss', onclick: onDismiss }, '我知道了') : null)
+}
+
+function backupReminderDue() {
+  const answers = history.flatMap((r) => r.items.map((it) => it.answeredAt)).sort()
+  if (answers.length === 0) return false
+  return needsBackupReminder({
+    lastBackupAt: getLastBackupAt(),
+    firstAnswerAt: answers[0],
+    lastAnswerAt: answers[answers.length - 1],
+    now: new Date(),
+  })
+}
+
 // ---------- 首頁 ----------
 function renderHome() {
   setNav('home')
@@ -71,6 +94,15 @@ function renderHome() {
   const sum = progressSummary(BANK, states, UNITS)
   const sug = dailySuggestion({ bank: BANK, states, today: localDateString(new Date()), examDate: EXAM_DATE })
   const nodes = [el('h1', {}, '鋼鐵製程題庫')]
+
+  if (navigator.standalone !== true && !isOnboarded()) {
+    nodes.push(onboardingCard(() => { setOnboarded(); renderHome() }))
+  }
+
+  if (backupReminderDue()) {
+    nodes.push(el('button', { class: 'notice reminder', id: 'backup-reminder', onclick: () => renderSettings() },
+      '已超過 3 天沒備份，點這裡備份'))
+  }
 
   if (corruptedNotice) {
     nodes.push(el('div', { class: 'notice', id: 'corrupt-notice' }, '紀錄讀取失敗，已以空白紀錄啟動；原資料已保留'))
@@ -456,6 +488,14 @@ function renderSettings(msg) {
   mount(
     el('h1', {}, '設定'),
     el('div', { class: 'card' },
+      el('h2', {}, '加入主畫面'),
+      el('button', { id: 'show-onboarding', onclick: () => {
+        const card = onboardingCard(null)
+        card.id = 'onboarding-help'
+        document.getElementById('onboarding-help')?.remove()
+        document.getElementById('show-onboarding').after(card)
+      } }, '查看加入主畫面說明')),
+    el('div', { class: 'card' },
       el('h2', {}, '備份進度'),
       lastLabel,
       el('div', { class: 'row' },
@@ -470,4 +510,5 @@ function renderSettings(msg) {
   )
 }
 
+navigator.storage?.persist?.().catch(() => {})
 renderHome()
