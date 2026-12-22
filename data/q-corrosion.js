@@ -283,4 +283,28 @@ export default [
     explanation: '不銹鋼在約 450–850°C 停留過久（例如焊接熱影響區）時，碳會與鉻在晶界結合析出 Cr<sub>23</sub>C<sub>6</sub>，使晶界兩側形成鉻含量低於約 12% 的貧鉻區，無法維持鈍態膜而發生晶界腐蝕，這就是敏化（sensitization）。防治方法是降低碳含量（L 級）或添加鈮、鈦先固定碳。考古卷曾標「鎳」，本題庫改採「鉻」，考場上請留意。',
     explanationKind: '原理',
   },
+  {
+    id: 'corrosion-28', unit: 'corrosion',
+    stem: '下列何種離子為不銹鋼之主要腐蝕因子？',
+    options: ['氫氧根離子', '氧離子', '鈉離子', '氯離子'],
+    answer: [3], multi: false,
+    sources: [
+      { year: 109, ref: '第13題', marked: [3] },
+    ],
+    disputed: false, disputeNote: '',
+    explanation: '氯離子會破壞不銹鋼表面的鈍態膜，引發孔蝕、間隙腐蝕與應力腐蝕破裂，所以是不銹鋼的主要腐蝕因子（例如海邊、含氯環境）。氫氧根離子與氧有助於維持鈍態，鈉離子則不直接參與破壞鈍態膜。',
+    explanationKind: '原理',
+  },
+  {
+    id: 'corrosion-29', unit: 'corrosion',
+    stem: '下列動電位極化曲線之量測值中，何者可顯示金屬材料之腐蝕速率？',
+    options: ['Ecorr (腐蝕電位)', 'Icorr (腐蝕電流密度)', 'ipp (孔蝕保護電位)', 'inp (孔蝕起始電位)'],
+    answer: [1], multi: false,
+    sources: [
+      { year: 109, ref: '第14題', marked: [1] },
+    ],
+    disputed: false, disputeNote: '',
+    explanation: '腐蝕是電化學反應，依法拉第定律，單位面積溶解的金屬量與電流密度成正比，所以腐蝕電流密度 Icorr 愈大，腐蝕速率愈快。Ecorr 等「電位」只表示熱力學上的傾向或孔蝕發生、停止的門檻，不能直接代表速率。',
+    explanationKind: '原理',
+  },
 ]

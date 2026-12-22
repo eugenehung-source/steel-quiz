@@ -35,7 +35,7 @@ test('id 依出現順序連號', () => {
 test('sources 的 marked 索引在選項範圍內；disputed 題詳解含考古卷提醒', () => {
   for (const q of all) {
     for (const s of q.sources) {
-      expect([99, 100, 101, 103, 104], q.id).toContain(s.year)
+      expect([99, 100, 101, 103, 104, 109, 111], q.id).toContain(s.year)
       for (const i of s.marked) expect(i < q.options.length, q.id).toBe(true)
     }
     if (q.disputed) expect(q.explanation, q.id).toMatch(/考古卷曾標.*考場上請留意/)

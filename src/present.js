@@ -1,6 +1,6 @@
 import { shuffle } from './rng.js'
 
-const POSITION_DEPENDENT = /以上皆是|以上皆非|以上皆對|以上鋼料皆同/
+const POSITION_DEPENDENT = /^\s*以上|以上全區/
 
 export function presentQuestion(q, rng) {
   const indices = q.options.map((_, i) => i)

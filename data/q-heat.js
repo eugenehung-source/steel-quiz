@@ -42,6 +42,7 @@ export default [
       { year: 101, ref: '十三.3', marked: [1] },
       { year: 103, ref: '十四.3', marked: [1] },
       { year: 104, ref: '十四.3', marked: [1] },
+      { year: 109, ref: '第19題', marked: [1] },
     ],
     disputed: false, disputeNote: '',
     explanation: '蓄熱式燃燒器（regenerative burner）成對交替運作，以蓄熱體吸收煙氣廢熱，再用來把燃燒空氣預熱到接近爐溫，排煙溫度大幅降低，因此熱效率最高。高速燃燒器著重爐內攪拌與溫度均勻，De-NOx 燃燒器著重降低 NOx 排放，富氧燃燒器雖能減少煙氣量，但整體熱回收效果不如蓄熱式。（103、104 年題幹為「具較高的熱效率」，選項相同。）',
@@ -99,6 +100,7 @@ export default [
     sources: [
       { year: 103, ref: '十四.2', marked: [0] },
       { year: 104, ref: '十四.2', marked: [0] },
+      { year: 109, ref: '第18題', marked: [0] },
     ],
     disputed: false, disputeNote: '',
     explanation: '步進式加熱爐以水冷的靜樑（fixed beam）與動樑（walking beam）支撐並搬送鋼胚，鋼胚與樑接觸處會遮蔽下方的熱輻射，且熱被水冷管帶走，形成溫度較低的冷痕（skid mark）。復熱器是回收煙氣廢熱預熱空氣的設備，進出料爐門只影響爐口散熱，都不是冷痕的成因。',
@@ -115,6 +117,18 @@ export default [
     ],
     disputed: false, disputeNote: '',
     explanation: '連續退火線的管冷區（tube cooling）是在鋼帶兩側配置內部通冷卻介質的冷卻管，冷卻管與鋼帶並不接觸，中間隔著保護氣體，高溫鋼帶主要以熱輻射把熱傳給溫度較低的冷卻管，因此屬於輻射冷卻。若是噴吹保護氣體的氣冷區（gas jet cooling）才以對流為主。',
+    explanationKind: '原理',
+  },
+  {
+    id: 'heat-09', unit: 'heat',
+    stem: '提升復熱器的熱效率，是為了降低哪一種熱損？',
+    options: ['冷卻水帶走的熱損', '廢氣帶走的熱損', '爐殼表面散失的熱損', '以上皆非'],
+    answer: [1], multi: false,
+    sources: [
+      { year: 109, ref: '第20題', marked: [1] },
+    ],
+    disputed: false, disputeNote: '',
+    explanation: '復熱器（recuperator）裝在加熱爐煙道，用高溫廢氣預熱燃燒空氣。復熱器效率愈高，廢氣排出時的溫度愈低、帶走的熱愈少，這通常也是加熱爐最大的一項熱損。冷卻水熱損要靠爐樑保溫改善，爐殼散熱要靠耐火與隔熱材料改善。',
     explanationKind: '原理',
   },
 ]

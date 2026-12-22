@@ -34,6 +34,17 @@ describe('presentQuestion', () => {
   })
 })
 
+test('「以上皆可」「可以描述以上全區的行為」固定在最後，「100 MPa 以上」照常打亂', () => {
+  for (const last of ['以上皆可', '可以描述以上全區的行為']) {
+    const q = makeQ({ options: ['甲', '乙', '丙', last], answer: [0] })
+    for (let seed = 1; seed <= 30; seed++) expect(presentQuestion(q, seededRng(seed * 7919)).order[3], last).toBe(3)
+  }
+  const q2 = makeQ({ options: ['甲', '乙', '丙', '100 MPa 以上'], answer: [0] })
+  const lasts = new Set()
+  for (let seed = 1; seed <= 30; seed++) lasts.add(presentQuestion(q2, seededRng(seed * 7919)).order[3])
+  expect(lasts.size).toBeGreaterThan(1)
+})
+
 describe('grade', () => {
   test('單選：選對為 true、選錯為 false', () => {
     const q = makeQ({ options: ['甲', '乙', '丙', '丁'], answer: [2] })

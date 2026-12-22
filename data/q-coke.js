@@ -106,4 +106,16 @@ export default [
     explanation: '煉焦是煤在隔絕空氣下高溫乾餾（熱裂解），若通入空氣，煤就會燃燒掉而不會變成焦炭。課程給的煉焦條件是約 1200℃、加熱約 18 小時、沒有空氣；其他選項溫度太低又通入空氣，無法完成乾餾。',
     explanationKind: '課程數據',
   },
+  {
+    id: 'coke-08', unit: 'coke',
+    stem: '焦炭在高爐煉鐵中起著舉足輕重的作用，下列何項敘述不屬於焦炭作用？',
+    options: ['作為溶劑，除去鐵礦石中的雜質', '作為還原劑與二氧化碳反應產生還原氧化鐵的一氧化碳', '對高爐中的物料具有支撐和疏散的作用', '作為燃料，為煉鐵中的化學反應提供能量'],
+    answer: [0], multi: false,
+    sources: [
+      { year: 109, ref: '第21題', marked: [0] },
+    ],
+    disputed: false, disputeNote: '',
+    explanation: '除去鐵礦石雜質（脈石）靠的是助熔劑，例如石灰石：分解出的 CaO 與 SiO<sub>2</sub>、Al<sub>2</sub>O<sub>3</sub> 結合成爐渣，這不是焦炭的工作。焦炭的三大作用是熱源（燃料）、還原劑（C + CO<sub>2</sub> → 2CO，CO 再還原氧化鐵）以及料柱骨架（支撐爐料並維持氣液體流動空間）。',
+    explanationKind: '原理',
+  },
 ]

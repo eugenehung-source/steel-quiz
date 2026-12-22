@@ -117,4 +117,16 @@ export default [
     explanation: '焦炭以固體狀態一路下降到高爐下部，撐起整個料柱，成為爐料的骨架；同時燃燒提供熱量，並生成 CO 作為主要還原劑。燒結礦、球結礦與塊礦都是含鐵原料，會在軟融帶熔化，無法擔任骨架。',
     explanationKind: '原理',
   },
+  {
+    id: 'bf-09', unit: 'bf',
+    stem: '下列何者是優質高爐渣要求？',
+    options: ['合適化學成分及良好物理性質', '充分脫硫能力', '熔點低、黏度低', '以上皆是'],
+    answer: [3], multi: false,
+    sources: [
+      { year: 109, ref: '第22題', marked: [3] },
+    ],
+    disputed: false, disputeNote: '',
+    explanation: '高爐渣要能順利與鐵水分離並從出鐵口排出，所以要熔點低、黏度低、流動性好；同時要有適當的鹽基度（CaO/SiO<sub>2</sub>），才能吸收硫、控制鐵水成分。成分合適、物性良好、脫硫能力足夠三者都是要求，所以選以上皆是。',
+    explanationKind: '原理',
+  },
 ]

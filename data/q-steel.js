@@ -168,4 +168,40 @@ export default [
     explanation: 'RH 在真空下循環鋼液：氫依 Sieverts\' law 隨壓力降低而逸出（RH 正是為脫氫而開發）；碳與氧在真空下反應生成 CO 氣體，因此同時脫碳、脫氧，可用來製造超低碳鋼。磷必須靠高鹼度、高氧化性的渣在較低溫下去除，真空處理無法脫磷。考古卷曾標只有「氧」「碳」（104 年漏標氫），考場上請留意。',
     explanationKind: '原理',
   },
+  {
+    id: 'steel-15', unit: 'steel',
+    stem: '煉鋼過程中的鐵水前處理製程可脫除鐵水中那種成份元素？',
+    options: ['硫', '氧', '碳', '氫'],
+    answer: [0], multi: false,
+    sources: [
+      { year: 109, ref: '第23題', marked: [0] },
+    ],
+    disputed: false, disputeNote: '',
+    explanation: '鐵水前處理（如 KR 攪拌脫硫）的主要任務是脫硫，也可以脫矽、脫磷。鐵水碳高、氧活性低，正是有利脫硫的條件。脫碳主要在轉爐吹氧時進行；脫氫、脫氧屬於二次精煉（RH 真空處理、加鋁脫氧）的工作。',
+    explanationKind: '原理',
+  },
+  {
+    id: 'steel-16', unit: 'steel',
+    stem: '轉爐煉製完成後溫度會在哪個區間？',
+    options: ['1750～1850℃', '1320～1420℃', '1620～1720℃', '1200～1300℃'],
+    answer: [2], multi: false,
+    sources: [
+      { year: 109, ref: '第24題', marked: [2] },
+    ],
+    disputed: false, disputeNote: '',
+    explanation: '轉爐吹煉終點的鋼液溫度約 1620～1720℃。鋼液含碳低，液相線約 1500℃ 以上，還要保留後續精煉、運送與連鑄的溫降，所以必須明顯高於熔點。1200～1420℃ 是鐵水的溫度範圍，低碳鋼在此溫度早已凝固；1750℃ 以上則過高，會加速爐襯耐火材料侵蝕。',
+    explanationKind: '課程數據',
+  },
+  {
+    id: 'steel-17', unit: 'steel',
+    stem: '轉爐煉製吹氧過程中哪種成份元素不易被脫除？',
+    options: ['硫', '矽', '碳', '磷'],
+    answer: [0], multi: false,
+    sources: [
+      { year: 109, ref: '第25題', marked: [0] },
+    ],
+    disputed: false, disputeNote: '',
+    explanation: '轉爐靠吹氧把雜質氧化：矽、碳、磷都會氧化，分別進入爐渣或變成 CO 氣體離開。脫硫是還原反應，需要低氧、高鹽基度的條件，和轉爐的強氧化環境相反，所以硫不易脫除，必須在鐵水前處理階段先脫硫。',
+    explanationKind: '原理',
+  },
 ]

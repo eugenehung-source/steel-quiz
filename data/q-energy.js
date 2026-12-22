@@ -101,9 +101,36 @@ export default [
     stem: '下列何者是鋼鐵業具節能減碳潛力之措施？',
     options: ['廢熱回收', '區域能源資源整合', '低碳能源應用', '以上皆是'],
     answer: [3], multi: false,
-    sources: [{ year: 104, ref: '十五.3', marked: [3] }],
+    sources: [
+      { year: 104, ref: '十五.3', marked: [3] },
+      { year: 109, ref: '第30題', marked: [3] },
+    ],
     disputed: false, disputeNote: '',
     explanation: '廢熱回收（如轉爐氣、燒結冷卻機、加熱爐廢熱）、區域能源資源整合（鋼廠與鄰近工廠互供蒸汽、副產氣體與資源）以及低碳能源應用（如天然氣、再生能源取代煤）都能降低能耗與 CO<sub>2</sub> 排放。三者皆具節能減碳潛力，所以選以上皆是。',
+    explanationKind: '原理',
+  },
+  {
+    id: 'energy-09', unit: 'energy',
+    stem: '一貫作業鋼廠自產燃氣中熱值最高的是？',
+    options: ['焦爐氣', '轉爐氣', '高爐氣', '鍋爐氣'],
+    answer: [0], multi: false,
+    sources: [
+      { year: 109, ref: '第29題', marked: [0] },
+    ],
+    disputed: false, disputeNote: '',
+    explanation: '焦爐氣（COG）含大量氫氣與甲烷，熱值約 4000～4500 kcal/Nm<sup>3</sup>，最高。轉爐氣（LDG）以 CO 為主，約 2000 kcal/Nm<sup>3</sup>；高爐氣（BFG）含大量 N<sub>2</sub> 與 CO<sub>2</sub>，只有約 750～900 kcal/Nm<sup>3</sup>。鍋爐是使用燃氣的設備，排出的是廢氣，不是自產燃氣。',
+    explanationKind: '原理',
+  },
+  {
+    id: 'energy-10', unit: 'energy',
+    stem: '一貫化鋼廠中，主要的耗能製程是哪一個？',
+    options: ['熱軋', '煉鋼', '煉鐵', '冷軋'],
+    answer: [2], multi: false,
+    sources: [
+      { year: 109, ref: '第31題', marked: [2] },
+    ],
+    disputed: false, disputeNote: '',
+    explanation: '煉鐵（含煉焦、燒結與高爐）要把鐵礦還原並熔化，使用大量煤與焦炭，約占一貫化鋼廠能耗的六到七成。煉鋼靠鐵水中碳、矽氧化放熱，幾乎不需額外燃料；熱軋、冷軋主要是加熱爐與電力，耗能比煉鐵少很多。',
     explanationKind: '原理',
   },
 ]

@@ -201,4 +201,28 @@ export default [
     explanation: '三個敘述都把形態弄反了：低碳麻田散鐵是條狀（lath）、以差排為主，高碳麻田散鐵才是板片狀、以雙晶（twin）為主；下變韌鐵的碳化物析出在肥粒鐵板條內部，不是只在晶界上。所以選「以上皆非」。',
     explanationKind: '原理',
   },
+  {
+    id: 'micro-16', unit: 'micro',
+    stem: '下列何種組織不屬於位移式(displacive)相變態？',
+    options: ['波來鐵', '魏德曼肥粒鐵', '變韌鐵', '麻田散鐵'],
+    answer: [0], multi: false,
+    sources: [
+      { year: 109, ref: '第1題', marked: [0] },
+    ],
+    disputed: false, disputeNote: '',
+    explanation: '波來鐵靠碳原子長程擴散，由肥粒鐵與雪明碳鐵層狀協同成長，屬於擴散型（重建式）相變態。魏德曼肥粒鐵、變韌鐵與麻田散鐵都以位移（剪移）方式成長，會產生表面浮凸，課程歸為位移式相變態。',
+    explanationKind: '原理',
+  },
+  {
+    id: 'micro-17', unit: 'micro',
+    stem: '鋼材相變態溫度可以下列何種儀器來量測？',
+    options: ['熱機模擬儀(Gleeble)', '磁性量測儀(Ferrite meter)', '熱膨脹儀(Dilatometer)', '以上皆可'],
+    answer: [2], multi: false,
+    sources: [
+      { year: 109, ref: '第2題', marked: [2] },
+    ],
+    disputed: false, disputeNote: '',
+    explanation: '沃斯田鐵（FCC）與肥粒鐵（BCC）的原子堆積密度不同，相變態時長度會突然改變；熱膨脹儀在升降溫時記錄長度變化，由曲線轉折點就能定出 Ac1、Ac3、Ar3、Ms 等溫度，是量測相變態溫度的標準儀器。Gleeble 主要用來模擬熱加工，Ferrite meter 量的是肥粒鐵含量。注意：109 年有人選「以上皆可」被老師改為「熱膨脹儀」。',
+    explanationKind: '原理',
+  },
 ]
