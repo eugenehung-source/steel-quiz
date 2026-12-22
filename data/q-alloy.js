@@ -171,6 +171,7 @@ export default [
     answer: [3], multi: false,
     sources: [
       { year: 109, ref: '第38題', marked: [3] },
+      { year: 111, ref: '第38題', marked: [3] },
     ],
     disputed: false, disputeNote: '',
     explanation: '濺鍍是用離子撞擊靶材表面，把原子打出來。晶界處的原子較容易被濺出，所以晶粒大小有影響；不同結晶方位的原子排列密度與鍵結不同，所以集合組織有影響；表面應力會改變原子脫離所需的能量。三者都可能影響濺鍍速率。',
@@ -183,6 +184,7 @@ export default [
     answer: [1], multi: false,
     sources: [
       { year: 109, ref: '第39題', marked: [1] },
+      { year: 111, ref: '第39題', marked: [1] },
     ],
     disputed: false, disputeNote: '',
     explanation: '陶瓷熔點很高，有些還會在熔化前分解，而且又硬又脆，凝固收縮時容易開裂，所以不適合用熔鑄製作。陶瓷靶材多以粉末路線製作：熱噴塗直接噴在背管上、注漿成型後燒結，或熱壓。熔鑄適合的是金屬靶材。',
@@ -195,9 +197,46 @@ export default [
     answer: [1], multi: false,
     sources: [
       { year: 109, ref: '第40題', marked: [1] },
+      { year: 111, ref: '第40題', marked: [1] },
     ],
     disputed: false, disputeNote: '',
     explanation: '管型（旋轉）靶材濺鍍時會不停旋轉，表面消耗均勻，利用率通常可達 70% 以上。平面靶材因磁場固定，只在環狀區域被侵蝕出溝槽，利用率通常只有約 30% 左右，這是旋轉靶的主要優勢。',
     explanationKind: '課程數據',
+  },
+  {
+    id: 'alloy-15', unit: 'alloy',
+    stem: '以下哪一個鋁合金調質度，屬於完全退火材？',
+    options: ['6451-T6', '5182-O', '1100-H18', '3004-H22'],
+    answer: [1], multi: false,
+    sources: [
+      { year: 111, ref: '第32題', marked: [1] },
+    ],
+    disputed: false, disputeNote: '',
+    explanation: '鋁合金調質符號：O 表示完全退火（最軟、延性最好）；H 表示加工硬化，H18 是全硬、H22 是加工硬化後部分退火（約 1/4 硬）；T 表示熱處理，T6 是固溶處理後人工時效到最高強度。所以完全退火材是 5182-O。',
+    explanationKind: '原理',
+  },
+  {
+    id: 'alloy-16', unit: 'alloy',
+    stem: '以下哪一個鋁合金，為目前常見的車身外鈑？',
+    options: ['1100-H18', '7075-T6', '6016-T4', '3004-H22'],
+    answer: [2], multi: false,
+    sources: [
+      { year: 111, ref: '第33題', marked: [2] },
+    ],
+    disputed: false, disputeNote: '',
+    explanation: '車身外鈑需要沖壓時夠軟、完工後夠硬、表面又要漂亮。6016-T4（6xxx 系 Al-Mg-Si）在 T4 狀態延性好、不易出現呂德斯帶，烤漆時會再析出強化，是常見外鈑材。1100 強度太低；7075-T6 強度高但難成形；3004-H22 多用於罐身與建材。',
+    explanationKind: '原理',
+  },
+  {
+    id: 'alloy-17', unit: 'alloy',
+    stem: '鋁合金作為車身鋁鈑，主要利用哪一個過程來提高它的強度？',
+    options: ['成形', '包邊', '烤漆', '銲接'],
+    answer: [2], multi: false,
+    sources: [
+      { year: 111, ref: '第34題', marked: [2] },
+    ],
+    disputed: false, disputeNote: '',
+    explanation: '車身鋁外鈑（6xxx 系）以較軟的 T4 狀態成形，最後在約 170～185℃、20～30 分鐘的烤漆過程中析出 Mg-Si 強化相，強度明顯提高，這叫烤漆硬化（bake hardening）。成形雖有些加工硬化，但不是主要手段；包邊是接合外鈑邊緣的製程；銲接反而會使熱影響區軟化。',
+    explanationKind: '原理',
   },
 ]

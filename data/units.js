@@ -10,7 +10,7 @@ export const UNITS = [
   { slug: 'micro', name: '組織控制' },
   { slug: 'carbon', name: '碳鋼產品' },
   { slug: 'stainless', name: '不銹鋼' },
-  { slug: 'alloy', name: '特殊合金與工模具鋼' },
+  { slug: 'alloy', name: '特殊合金、非鐵金屬與工模具鋼' },
   { slug: 'forming', name: '衝壓與二三次加工' },
   { slug: 'corrosion', name: '防蝕' },
   { slug: 'heat', name: '加熱與冷卻' },

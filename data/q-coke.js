@@ -113,6 +113,7 @@ export default [
     answer: [0], multi: false,
     sources: [
       { year: 109, ref: '第21題', marked: [0] },
+      { year: 111, ref: '第37題', marked: [0] },
     ],
     disputed: false, disputeNote: '',
     explanation: '除去鐵礦石雜質（脈石）靠的是助熔劑，例如石灰石：分解出的 CaO 與 SiO<sub>2</sub>、Al<sub>2</sub>O<sub>3</sub> 結合成爐渣，這不是焦炭的工作。焦炭的三大作用是熱源（燃料）、還原劑（C + CO<sub>2</sub> → 2CO，CO 再還原氧化鐵）以及料柱骨架（支撐爐料並維持氣液體流動空間）。',

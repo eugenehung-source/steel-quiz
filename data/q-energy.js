@@ -116,6 +116,7 @@ export default [
     answer: [0], multi: false,
     sources: [
       { year: 109, ref: '第29題', marked: [0] },
+      { year: 111, ref: '第18題', marked: [0] },
     ],
     disputed: false, disputeNote: '',
     explanation: '焦爐氣（COG）含大量氫氣與甲烷，熱值約 4000～4500 kcal/Nm<sup>3</sup>，最高。轉爐氣（LDG）以 CO 為主，約 2000 kcal/Nm<sup>3</sup>；高爐氣（BFG）含大量 N<sub>2</sub> 與 CO<sub>2</sub>，只有約 750～900 kcal/Nm<sup>3</sup>。鍋爐是使用燃氣的設備，排出的是廢氣，不是自產燃氣。',
@@ -128,9 +129,34 @@ export default [
     answer: [2], multi: false,
     sources: [
       { year: 109, ref: '第31題', marked: [2] },
+      { year: 111, ref: '第35題', marked: [2] },
     ],
     disputed: false, disputeNote: '',
     explanation: '煉鐵（含煉焦、燒結與高爐）要把鐵礦還原並熔化，使用大量煤與焦炭，約占一貫化鋼廠能耗的六到七成。煉鋼靠鐵水中碳、矽氧化放熱，幾乎不需額外燃料；熱軋、冷軋主要是加熱爐與電力，耗能比煉鐵少很多。',
+    explanationKind: '原理',
+  },
+  {
+    id: 'energy-11', unit: 'energy',
+    stem: '不歸屬於鋼鐵業最佳可行節能措施的類別是？',
+    options: ['原/燃料多樣化', '區域能源整合', '流程精簡與連續化', '操作改善'],
+    answer: [1], multi: false,
+    sources: [
+      { year: 111, ref: '第19題', marked: [1] },
+    ],
+    disputed: true, disputeNote: '111 年卷（2022/1/12）是同學的作答，標「區域能源整合」且未被更正，本題庫沿用，但無法確認這是老師公布的答案。另一種看法：「原/燃料多樣化」的主要目的是降低成本與供料風險，不一定節能，也可能被認為不屬於節能措施，因此列為有爭議。',
+    explanation: '依考卷，最佳可行節能措施指鋼廠製程本身就能採行的做法，例如原/燃料多樣化、流程精簡與連續化、操作改善；區域能源整合則要與鄰近工廠互供蒸汽、燃氣，屬於跨廠合作，另外歸為一類節能減碳措施。考古卷曾標「區域能源整合」（111 年，同學作答，本題庫沿用），考場上請留意，若講義有列出類別，以講義為準。',
+    explanationKind: '課程數據',
+  },
+  {
+    id: 'energy-12', unit: 'energy',
+    stem: '下列何者不是廢熱能利用之技術？',
+    options: ['焦炭溼式淬火', '高爐頂壓發電系統', '加熱爐復熱器', '鋼胚熱進爐'],
+    answer: [0], multi: false,
+    sources: [
+      { year: 111, ref: '第20題', marked: [0] },
+    ],
+    disputed: false, disputeNote: '',
+    explanation: '焦炭溼式淬火直接用水澆熄紅熱焦炭，熱量變成水蒸汽散失，沒有回收；能回收熱量的是乾式淬火（CDQ）。加熱爐復熱器回收廢氣的熱，鋼胚熱進爐利用鋼胚本身的餘熱；高爐頂壓發電（TRT）回收爐頂煤氣的壓力與熱能，課程也歸在能源回收技術。',
     explanationKind: '原理',
   },
 ]

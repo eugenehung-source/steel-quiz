@@ -220,9 +220,22 @@ export default [
     answer: [2], multi: false,
     sources: [
       { year: 109, ref: '第2題', marked: [2] },
+      { year: 111, ref: '第7題', marked: [2] },
     ],
     disputed: false, disputeNote: '',
     explanation: '沃斯田鐵（FCC）與肥粒鐵（BCC）的原子堆積密度不同，相變態時長度會突然改變；熱膨脹儀在升降溫時記錄長度變化，由曲線轉折點就能定出 Ac1、Ac3、Ar3、Ms 等溫度，是量測相變態溫度的標準儀器。Gleeble 主要用來模擬熱加工，Ferrite meter 量的是肥粒鐵含量。注意：109 年有人選「以上皆可」被老師改為「熱膨脹儀」。',
+    explanationKind: '原理',
+  },
+  {
+    id: 'micro-18', unit: 'micro',
+    stem: '下列何種組織不屬於位移式(displacive)相變態？',
+    options: ['肥粒鐵', '魏德曼肥粒鐵', '變韌鐵', '麻田散鐵'],
+    answer: [0], multi: false,
+    sources: [
+      { year: 111, ref: '第6題', marked: [0] },
+    ],
+    disputed: false, disputeNote: '',
+    explanation: '一般（等軸）肥粒鐵靠原子擴散越過相界面重新排列而成長，屬於重建式（擴散型）相變態。魏德曼肥粒鐵、變韌鐵與麻田散鐵則以位移（剪移）方式成長，會產生表面浮凸，課程歸為位移式。注意「肥粒鐵」與「魏德曼肥粒鐵」不同類；另一份考卷把這個選項換成波來鐵，答案也是擴散型的那一個。',
     explanationKind: '原理',
   },
 ]

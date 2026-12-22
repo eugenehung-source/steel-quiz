@@ -57,6 +57,7 @@ export default [
       { year: 103, ref: '十二.3', marked: [1] },
       { year: 104, ref: '十二.3', marked: [1] },
       { year: 109, ref: '第12題', marked: [1] },
+      { year: 111, ref: '第17題', marked: [1] },
     ],
     disputed: false, disputeNote: '',
     explanation: 'r 值（Lankford 值，塑性應變比＝寬度應變／厚度應變）越高，材料越不容易在厚度方向變薄，凸緣較易向內流入模穴，極限引伸比（LDR）越高，所以深衝成形性主要看 r 值。n 值則與引張成形（stretching）最相關，是常見的混淆選項。',
@@ -99,6 +100,7 @@ export default [
     sources: [
       { year: 103, ref: '十二.5', marked: [1] },
       { year: 104, ref: '十二.5', marked: [1] },
+      { year: 111, ref: '第13題', marked: [1] },
     ],
     disputed: false, disputeNote: '',
     explanation: '回彈來自卸載時的彈性恢復，彈性應變約為 σ/E，所以降伏強度越高、楊氏係數越小，回彈越大，「楊氏係數越小，回彈越大」正確。「降伏強度越高，回彈越小」方向相反；厚度越大時彎曲的塑性變形比例越高，回彈反而越小，所以「厚度越大，回彈越大」也錯，以上皆是不成立。',
@@ -111,6 +113,7 @@ export default [
     answer: [1], multi: false,
     sources: [
       { year: 109, ref: '第10題', marked: [1] },
+      { year: 111, ref: '第12題', marked: [1] },
     ],
     disputed: false, disputeNote: '',
     explanation: 'σ = kε<sup>n</sup>（Hollomon 式）描述降伏之後、頸縮之前的均勻塑性變形，也就是加工硬化行為，n 就是加工硬化指數。彈性變形用虎克定律 σ = Eε；頸縮之後變形集中、應力狀態變成三軸，這個式子就不適用，所以不能描述全區。',

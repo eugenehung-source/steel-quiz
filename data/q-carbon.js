@@ -86,6 +86,7 @@ export default [
     answer: [3], multi: false,
     sources: [
       { year: 109, ref: '第3題', marked: [3] },
+      { year: 111, ref: '第5題', marked: [3] },
     ],
     disputed: false, disputeNote: '',
     explanation: '中高碳鋼的層狀波來鐵又硬又不易變形；球化退火把層狀雪明碳鐵變成球狀，分散在軟的肥粒鐵基地中，使硬度降低、延性提高，冷打與切削都更容易。正常化會得到細波來鐵，強度反而較高；直接淬火與滲碳都是讓鋼變硬。',
@@ -122,9 +123,70 @@ export default [
     answer: [2], multi: false,
     sources: [
       { year: 109, ref: '第6題', marked: [2] },
+      { year: 111, ref: '第10題', marked: [2] },
     ],
     disputed: false, disputeNote: '',
     explanation: '市售扳手、套筒上常見的「Cr-V」字樣就是鉻釩鋼：鉻提高硬化能，釩細化晶粒，淬火回火後兼具強度與韌性，價格適中，是中單價手工具的主流。一般碳鋼屬低價品，鎳鉻鉬鋼含鎳、鉬，成本高，用於高階或重負荷工具。',
+    explanationKind: '課程數據',
+  },
+  {
+    id: 'carbon-10', unit: 'carbon',
+    stem: '以下哪種鋼品的抗拉強度最高？',
+    options: ['輪胎鋼絲(鋼帘線)', '預力鋼絞線', '軸承鋼', '抗彈板'],
+    answer: [0], multi: false,
+    sources: [
+      { year: 111, ref: '第1題', marked: [0] },
+    ],
+    disputed: false, disputeNote: '',
+    explanation: '輪胎鋼絲（鋼帘線）是高碳鋼經大量冷抽，波來鐵層間距變得極細，抗拉強度可達約 3000～4000 MPa，是量產鋼品中最高的一類。預力鋼絞線約 1860 MPa；軸承鋼淬火回火後約 2000 MPa 以上，抗彈板多在約 1500～2000 MPa，都低於鋼帘線。',
+    explanationKind: '課程數據',
+  },
+  {
+    id: 'carbon-11', unit: 'carbon',
+    stem: '目前中鋼生產的鋼種之中，何者的碳含量最高？',
+    options: ['IF 鋼', '耐磨板', 'SUJ2 軸承鋼', '抗彈板'],
+    answer: [2], multi: false,
+    sources: [
+      { year: 111, ref: '第2題', marked: [2] },
+    ],
+    disputed: false, disputeNote: '',
+    explanation: 'SUJ2 是高碳鉻軸承鋼，含碳約 1.0%、含鉻約 1.5%，靠大量碳化物提供耐磨與硬度。IF 鋼是極低碳鋼（約 0.003% 以下）；耐磨板與抗彈板要兼顧韌性與銲接性，含碳通常只有約 0.2～0.4%。',
+    explanationKind: '原理',
+  },
+  {
+    id: 'carbon-12', unit: 'carbon',
+    stem: '以下何者絕非鋼板用鋼？',
+    options: ['陸上結構用鋼', 'API 管線用鋼', '海洋結構用鋼', '橋樑纜線用鋼'],
+    answer: [3], multi: false,
+    sources: [
+      { year: 111, ref: '第3題', marked: [3] },
+    ],
+    disputed: false, disputeNote: '',
+    explanation: '橋樑纜線是由高碳鋼線材（盤元）冷抽成鋼絲再絞成的，屬於條鋼線材產品，不是鋼板。陸上結構、API 管線（鋼板捲製成管）與海洋結構都大量使用鋼板。',
+    explanationKind: '原理',
+  },
+  {
+    id: 'carbon-13', unit: 'carbon',
+    stem: '有關影響鋼材球化率因素之描述何者不正確？',
+    options: ['碳化物顆粒愈大，球化速率愈慢', '碳化物層狀間距愈大，所需球化時間愈長', '冷加工量愈高，在相同退火條件下，其球化率較冷加工率小者為佳', '鉻合金元素有提升球化速率之效果'],
+    answer: [3], multi: false,
+    sources: [
+      { year: 111, ref: '第4題', marked: [3] },
+    ],
+    disputed: false, disputeNote: '',
+    explanation: '鉻會溶入雪明碳鐵並使它更穩定，同時減慢擴散，所以會延緩球化，「提升球化速率」不正確。其餘敘述正確：碳化物顆粒大或層間距大，擴散距離長、介面能驅動力小，球化較慢；冷加工會使層狀碳化物斷裂並增加差排（快速擴散通道），球化較快。',
+    explanationKind: '原理',
+  },
+  {
+    id: 'carbon-14', unit: 'carbon',
+    stem: '中鋼出廠時之產品包括鋼板、熱軋鋼捲、冷軋鋼捲與條鋼線材。請問一般鋼結構包括大樓、橋梁主要是以哪一種產品製作？',
+    options: ['鋼板', '條鋼線材', '熱軋鋼片', '冷軋鋼片'],
+    answer: [0], multi: false,
+    sources: [
+      { year: 111, ref: '第9題', marked: [0] },
+    ],
+    disputed: false, disputeNote: '',
+    explanation: '大樓與橋梁的樑柱需要厚斷面與高承載力，主要用鋼板切割後銲接組成箱型柱、H 型鋼等構件。條鋼線材多用於螺絲、鋼筋、鋼纜；熱軋與冷軋鋼片較薄，多用於汽車、家電、鋼管與容器。',
     explanationKind: '課程數據',
   },
 ]

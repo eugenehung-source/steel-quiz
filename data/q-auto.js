@@ -64,4 +64,40 @@ export default [
     explanation: '依課程內容，熱軋鋼帶尾端型態識別系統以影像辨識鋼帶尾端的型態，功能是協助探討鋼帶夾痕、碎裂的成因，發展指標建立即時監控機制，以及減輕人員監視螢幕的負擔。偵測鋼帶孔洞、降低訴賠率屬於鋼帶表面／孔洞檢測系統的工作，不是尾端型態識別系統的功能。',
     explanationKind: '原理',
   },
+  {
+    id: 'auto-06', unit: 'auto',
+    stem: '下列何者並非熱軋鋼帶尾端型態識別系統的功能？',
+    options: ['鋼帶側彎方向偵測', '鋼帶厚度量測', '鋼帶中心線定位', '鋼帶尾端輪廓擷取'],
+    answer: [1], multi: false,
+    sources: [
+      { year: 111, ref: '第29題', marked: [1] },
+    ],
+    disputed: false, disputeNote: '',
+    explanation: '尾端型態識別系統用攝影機拍下鋼帶尾端影像，擷取輪廓、找出中心線，並判斷往哪一側偏彎，用來探討與預防甩尾、夾痕。從上方拍攝的影像看不出厚度，鋼帶厚度要用 X 射線或 γ 射線測厚儀量測。',
+    explanationKind: '原理',
+  },
+  {
+    id: 'auto-07', unit: 'auto',
+    stem: '下列何者是爐體操作磨耗量測的動機？',
+    options: ['決定最佳砌磚位置', '化解操作安全的疑慮', '瞭解爐壁侵蝕的狀況', '以上皆是'],
+    answer: [3], multi: false,
+    sources: [
+      { year: 111, ref: '第30題', marked: [3] },
+    ],
+    disputed: false, disputeNote: '',
+    explanation: '高爐、轉爐等爐體的耐火磚會在操作中逐漸被侵蝕。量測殘厚可以瞭解爐壁侵蝕狀況，提早發現過薄處、避免穿爐漏鋼的安全疑慮，並決定該在哪些位置砌磚或噴補。三者都是量測的動機。',
+    explanationKind: '原理',
+  },
+  {
+    id: 'auto-08', unit: 'auto',
+    stem: '將三維雷射量測技術在不同方位掃描到的點群疊合至同一座標系的主因是？',
+    options: ['彌補量測死角', '提高量測精準度', '去除資料雜訊', '改善量測解析度'],
+    answer: [0], multi: false,
+    sources: [
+      { year: 111, ref: '第31題', marked: [0] },
+    ],
+    disputed: false, disputeNote: '',
+    explanation: '雷射只能量到看得見的表面，從單一位置掃描，一定有被遮住的死角。從不同方位掃描，再把點群轉換到同一座標系疊合，就能補齊死角、得到完整的爐壁形狀。量測精準度與解析度主要由儀器與掃描設定決定，雜訊則靠濾波處理。',
+    explanationKind: '原理',
+  },
 ]

@@ -59,6 +59,7 @@ export default [
       { year: 101, ref: '十三.4', marked: [1] },
       { year: 103, ref: '十四.4', marked: [1] },
       { year: 104, ref: '十四.4', marked: [1] },
+      { year: 111, ref: '第27題', marked: [1] },
     ],
     disputed: false, disputeNote: '',
     explanation: '封盒退火時鋼捲罩在內罩（inner cover）裡，外罩燃燒器加熱內罩，高溫內罩以熱輻射把熱傳給鋼捲；同時內罩內的保護氣體（全氫）由底部風扇強制循環，以熱對流把熱帶到鋼捲表面。氫氣熱傳導率高、對流換熱好，這正是全氫退火爐加熱快的原因，所以是熱輻射與熱對流。',
@@ -101,6 +102,7 @@ export default [
       { year: 103, ref: '十四.2', marked: [0] },
       { year: 104, ref: '十四.2', marked: [0] },
       { year: 109, ref: '第18題', marked: [0] },
+      { year: 111, ref: '第26題', marked: [0] },
     ],
     disputed: false, disputeNote: '',
     explanation: '步進式加熱爐以水冷的靜樑（fixed beam）與動樑（walking beam）支撐並搬送鋼胚，鋼胚與樑接觸處會遮蔽下方的熱輻射，且熱被水冷管帶走，形成溫度較低的冷痕（skid mark）。復熱器是回收煙氣廢熱預熱空氣的設備，進出料爐門只影響爐口散熱，都不是冷痕的成因。',
@@ -126,9 +128,22 @@ export default [
     answer: [1], multi: false,
     sources: [
       { year: 109, ref: '第20題', marked: [1] },
+      { year: 111, ref: '第36題', marked: [1] },
     ],
     disputed: false, disputeNote: '',
     explanation: '復熱器（recuperator）裝在加熱爐煙道，用高溫廢氣預熱燃燒空氣。復熱器效率愈高，廢氣排出時的溫度愈低、帶走的熱愈少，這通常也是加熱爐最大的一項熱損。冷卻水熱損要靠爐樑保溫改善，爐殼散熱要靠耐火與隔熱材料改善。',
+    explanationKind: '原理',
+  },
+  {
+    id: 'heat-10', unit: 'heat',
+    stem: '影響輥輪冷卻方式對鋼帶冷卻效果的因子為何？',
+    options: ['鋼帶與輥輪的接觸壓力', '鋼帶速度', '鋼帶與輥輪的接觸面積', '以上皆是'],
+    answer: [3], multi: false,
+    sources: [
+      { year: 111, ref: '第28題', marked: [3] },
+    ],
+    disputed: false, disputeNote: '',
+    explanation: '輥輪冷卻是鋼帶貼著內部通水的輥輪，以接觸熱傳導散熱。接觸壓力愈大，接觸熱阻愈小；接觸面積（包覆角）愈大，傳熱愈多；鋼帶速度決定接觸時間，速度愈快、每段鋼帶被冷卻的時間愈短。三者都會影響冷卻效果。',
     explanationKind: '原理',
   },
 ]
